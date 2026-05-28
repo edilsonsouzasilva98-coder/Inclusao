@@ -1,0 +1,448 @@
+import { useState } from "react";
+
+export default function SistemaInclusaoEscolar() {
+  const [logado, setLogado] = useState(false);
+  const [usuarioLogado, setUsuarioLogado] = useState(null);
+  const [usuario, setUsuario] = useState("");
+  const [senha, setSenha] = useState("");
+  const [usuarios, setUsuarios] = useState([
+    {
+      usuario: "admin",
+      senha: "123456",
+      tipo: "Administrador",
+    },
+  ]);
+
+  const [novoUsuario, setNovoUsuario] = useState("");
+  const [novaSenha, setNovaSenha] = useState("");
+  const [tipoUsuario, setTipoUsuario] = useState("Escola");
+
+  const fazerLogin = () => {
+    const acesso = usuarios.find(
+      (u) => u.usuario === usuario && u.senha === senha
+    );
+
+    if (acesso) {
+      setUsuarioLogado(acesso);
+      setLogado(true);
+    } else {
+      alert("Usuário ou senha inválidos");
+    }
+  };
+
+  const criarAcesso = () => {
+    if (!novoUsuario || !novaSenha) {
+      alert("Preencha todos os campos");
+      return;
+    }
+
+    const novo = {
+      usuario: novoUsuario,
+      senha: novaSenha,
+      tipo: tipoUsuario,
+    };
+
+    setUsuarios([...usuarios, novo]);
+
+    setNovoUsuario("");
+    setNovaSenha("");
+
+    alert("Acesso criado com sucesso!");
+  };
+  const escolas = [
+    {
+      nome: "Escola Ana Faustina",
+      bairro: "Centro",
+      alunos: [
+        {
+          nome: "João Pedro Silva",
+          cid: "F84.0",
+          apoio: "Maria Eduarda",
+          professor: "Ana Paula",
+          turma: "4º Ano B",
+          turno: "Manhã",
+          responsavel: "José Carlos",
+          contato: "(81) 99999-9999",
+        },
+        {
+          nome: "Lucas Henrique",
+          cid: "F90.0",
+          apoio: "Fernanda Lima",
+          professor: "Patrícia Souza",
+          turma: "5º Ano A",
+          turno: "Tarde",
+          responsavel: "Mariana Lima",
+          contato: "(81) 98888-8888",
+        },
+      ],
+    },
+    {
+      nome: "Escola Severino Farias",
+      bairro: "São José",
+      alunos: [
+        {
+          nome: "Maria Clara",
+          cid: "F84.0",
+          apoio: "Juliana Alves",
+          professor: "Carlos Henrique",
+          turma: "3º Ano A",
+          turno: "Manhã",
+          responsavel: "Paulo Roberto",
+          contato: "(81) 97777-7777",
+        },
+      ],
+    },
+  ];
+
+  const totalAlunos = escolas.reduce(
+    (acc, escola) => acc + escola.alunos.length,
+    0
+  );
+
+  const imprimirLista = () => {
+    window.print();
+  };
+
+  if (!logado) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-[#0B0F88] to-[#10960F] flex items-center justify-center p-6">
+        <div className="bg-white w-full max-w-md rounded-[30px] shadow-2xl p-8">
+
+          <div className="flex flex-col items-center mb-8">
+            <img
+              src="/logo-icon.png"
+              alt="Prefeitura de Surubim"
+              className="w-24 mb-4 object-contain"
+            />
+
+            <h1 className="text-3xl font-black text-[#0B0F88] text-center">
+              Sistema de Educação Inclusiva
+            </h1>
+
+            <p className="text-[#10960F] font-semibold mt-2 text-center">
+              Prefeitura de Surubim
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            <input
+              type="text"
+              placeholder="Usuário"
+              value={usuario}
+              onChange={(e) => setUsuario(e.target.value)}
+              className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="password"
+              placeholder="Senha"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <button
+              onClick={fazerLogin}
+              className="w-full bg-gradient-to-r from-[#0B0F88] to-[#10960F] text-white py-4 rounded-2xl font-bold shadow-xl hover:opacity-90 transition"
+            >
+              Entrar no Sistema
+            </button>
+          </div>
+
+          <div className="mt-6 bg-[#eef4ff] rounded-2xl p-4 text-sm text-gray-700">
+            <p className="font-bold text-[#0B0F88] mb-2">
+              Acesso Demonstrativo
+            </p>
+
+            <p>Usuário: admin</p>
+            <p>Senha: 123456</p>
+          </div>
+
+          <div className="mt-8 border-t pt-6">
+            <h2 className="text-2xl font-black text-[#0B0F88] mb-4">
+              Criar Novo Acesso
+            </h2>
+
+            <div className="space-y-4">
+              <input
+                type="text"
+                placeholder="Novo usuário"
+                value={novoUsuario}
+                onChange={(e) => setNovoUsuario(e.target.value)}
+                className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+              />
+
+              <input
+                type="password"
+                placeholder="Nova senha"
+                value={novaSenha}
+                onChange={(e) => setNovaSenha(e.target.value)}
+                className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+              />
+
+              <select
+                value={tipoUsuario}
+                onChange={(e) => setTipoUsuario(e.target.value)}
+                className="w-full border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+              >
+                <option>Escola</option>
+                <option>Administrador</option>
+                <option>Coordenação</option>
+              </select>
+
+              <button
+                onClick={criarAcesso}
+                className="w-full bg-[#10960F] text-white py-4 rounded-2xl font-bold shadow-xl hover:bg-[#0d7f0d] transition"
+              >
+                ➕ Criar Acesso
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-[#eef4ff] to-[#e8fff0] p-6">
+      <div className="max-w-7xl mx-auto">
+
+        {/* HEADER */}
+        <div className="bg-white rounded-[30px] shadow-2xl border border-[#0B0F88]/10 p-6 mb-6 overflow-hidden relative">
+
+          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#0B0F88] via-[#10960F] to-[#0B0F88]" />
+
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+
+            <div className="flex items-center gap-5">
+              <div className="bg-[#f5f7ff] p-3 rounded-3xl shadow-inner">
+                <img
+                  src="/logo-icon.png"
+                  alt="Prefeitura de Surubim"
+                  className="w-24 md:w-28 object-contain"
+                />
+              </div>
+
+              <div>
+                <h1 className="text-3xl md:text-5xl font-black text-[#0B0F88] leading-tight">
+                  Sistema de Educação Inclusiva
+                </h1>
+
+                <p className="text-[#10960F] font-bold mt-2 text-lg">
+                  Prefeitura de Surubim • Coordenação Inclusiva
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <span className="bg-[#0B0F88] text-white px-4 py-2 rounded-full text-sm font-bold">
+                    Usuário: {usuarioLogado?.usuario}
+                  </span>
+
+                  <span className="bg-[#10960F] text-white px-4 py-2 rounded-full text-sm font-bold">
+                    Perfil: {usuarioLogado?.tipo}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 flex-wrap">
+  <button
+    onClick={() => {
+      setLogado(false);
+      setUsuario("");
+      setSenha("");
+    }}
+    className="bg-red-500 hover:bg-red-600 text-white px-7 py-4 rounded-2xl font-bold shadow-xl transition-all duration-300"
+  >
+    Sair
+  </button>
+
+  <button
+    onClick={imprimirLista}
+    className="bg-[#10960F] hover:bg-[#0d7f0d] text-white px-7 py-4 rounded-2xl font-bold shadow-xl transition-all duration-300 hover:scale-105"
+  >
+    🖨️ Imprimir Relatório
+  </button>
+</div>
+          </div>
+        </div>
+
+        {/* CARDS */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+
+          <div className="bg-white rounded-3xl shadow-xl p-6 border-t-4 border-[#10960F]">
+            <h2 className="text-gray-500 font-medium">
+              Escolas Atendidas
+            </h2>
+
+            <p className="text-5xl font-black text-[#0B0F88] mt-3">
+              {escolas.length}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-xl p-6 border-t-4 border-[#0B0F88]">
+            <h2 className="text-gray-500 font-medium">
+              Total de Alunos
+            </h2>
+
+            <p className="text-5xl font-black text-[#10960F] mt-3">
+              {totalAlunos}
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl shadow-xl p-6 border-t-4 border-[#10960F]">
+            <h2 className="text-gray-500 font-medium">
+              Profissionais de Apoio
+            </h2>
+
+            <p className="text-5xl font-black text-[#0B0F88] mt-3">
+              3
+            </p>
+          </div>
+        </div>
+
+        {/* ESCOLAS */}
+        <div className="space-y-8">
+          {escolas
+          .filter((escola) => {
+            if (usuarioLogado?.tipo === "Administrador") return true;
+            if (usuarioLogado?.tipo === "Coordenação") return true;
+
+            return escola.nome
+              .toLowerCase()
+              .includes(usuarioLogado?.usuario?.toLowerCase());
+          })
+          .map((escola, escolaIndex) => (
+            <div
+              key={escolaIndex}
+              className="bg-white rounded-[30px] shadow-2xl border border-[#10960F]/10 p-6 overflow-x-auto"
+            >
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6 gap-3">
+                <div>
+                  <h2 className="text-3xl font-black text-[#0B0F88]">
+                    {escola.nome}
+                  </h2>
+
+                  <p className="text-[#10960F] font-semibold mt-1">
+                    Bairro: {escola.bairro}
+                  </p>
+                </div>
+
+                <div className="bg-[#10960F]/10 px-5 py-3 rounded-2xl">
+                  <p className="text-[#0B0F88] font-bold text-lg">
+                    {escola.alunos.length} aluno(s)
+                  </p>
+                </div>
+              </div>
+
+              <table className="w-full border-collapse overflow-hidden rounded-2xl">
+                <thead>
+                  <tr className="bg-gradient-to-r from-[#0B0F88] to-[#10960F] text-white">
+                    <th className="p-4 text-left">Aluno</th>
+                    <th className="p-4 text-left">CID</th>
+                    <th className="p-4 text-left">Profissional de Apoio</th>
+                    <th className="p-4 text-left">Professor</th>
+                    <th className="p-4 text-left">Turma</th>
+                    <th className="p-4 text-left">Turno</th>
+                    <th className="p-4 text-left">Responsável</th>
+                    <th className="p-4 text-left">Contato</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  {escola.alunos.map((aluno, index) => (
+                    <tr
+                      key={index}
+                      className="border-b border-gray-200 hover:bg-[#10960F]/5 transition duration-300"
+                    >
+                      <td className="p-4 font-semibold text-[#0B0F88]">
+                        {aluno.nome}
+                      </td>
+
+                      <td className="p-4">{aluno.cid}</td>
+                      <td className="p-4">{aluno.apoio}</td>
+                      <td className="p-4">{aluno.professor}</td>
+                      <td className="p-4">{aluno.turma}</td>
+                      <td className="p-4">{aluno.turno}</td>
+                      <td className="p-4">{aluno.responsavel}</td>
+                      <td className="p-4">{aluno.contato}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
+        </div>
+
+        {/* CADASTRO */}
+        <div className="mt-8 bg-white rounded-[30px] shadow-2xl border border-[#0B0F88]/10 p-6">
+
+          <h2 className="text-3xl font-black text-[#0B0F88] mb-6">
+            Novo Cadastro
+          </h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+            <input
+              type="text"
+              placeholder="Nome da escola"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="Nome do aluno"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="CID"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="Profissional de apoio"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="Professor"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="Turma"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <select className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]">
+              <option>Selecione o turno</option>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select>
+
+            <input
+              type="text"
+              placeholder="Nome do responsável"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+
+            <input
+              type="text"
+              placeholder="Contato do responsável"
+              className="border border-gray-300 rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#10960F]"
+            />
+          </div>
+
+          <button className="mt-6 bg-gradient-to-r from-[#0B0F88] to-[#10960F] hover:opacity-90 text-white px-8 py-4 rounded-2xl font-bold shadow-xl transition duration-300">
+            💾 Salvar Cadastro
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
